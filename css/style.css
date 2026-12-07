@@ -472,6 +472,7 @@ select.entry-select{font-family:inherit; font-weight:800; color:var(--ink); appe
 .t-pz8{background:linear-gradient(135deg,#495057,#9d4edd)}
 .t-pz9{background:linear-gradient(135deg,#4361ee,#4cc9f0)}
 .t-pz10{background:linear-gradient(135deg,#f15bb5,#9b5de5)}
+.t-pz11{background:linear-gradient(135deg,#ffbe0b,#fb5607)}
 #puzzle{align-items:center}
 .pz-stage{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .pz-board{position:relative;width:min(84vw,340px);aspect-ratio:1/1;border-radius:14px;background:#fff;box-shadow:var(--shadow)}
@@ -613,3 +614,16 @@ button.pz-ccell{cursor:pointer}
 .wc-arrow[data-dir="left"]{grid-area:left}
 .wc-arrow[data-dir="down"]{grid-area:down}
 .wc-arrow[data-dir="right"]{grid-area:right}
+
+/* ---------- Connect the Dots (puzzle 11) ---------- */
+.pz-dots{background-image:radial-gradient(rgba(123,111,214,.14) 1.5px,transparent 1.5px);background-size:16px 16px}
+.pz-dotsvg{width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+.dz-dot{fill:#3a2e6b}
+.dz-dot.done{fill:#06d6a0}
+.dz-halo{fill:#ffb703;opacity:.55;transform-box:fill-box;transform-origin:center;animation:dzpulse 1s ease-in-out infinite;pointer-events:none}
+@keyframes dzpulse{0%,100%{transform:scale(.8);opacity:.35}50%{transform:scale(1.35);opacity:.75}}
+.dz-line{fill:none;stroke:#4361ee;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.dz-fill{transition:opacity .6s ease}
+.dz-label{font-size:5.4px;font-weight:800;fill:#3a2e6b;paint-order:stroke;stroke:#fff;stroke-width:1.2px;pointer-events:none}
+.dz-emoji{font-size:26px;transition:opacity .6s ease;pointer-events:none}
+.pz-stage .sp-next{margin:0 0 4px}

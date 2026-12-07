@@ -903,11 +903,144 @@
     ask();
   }
 
+  /* ---------- 11. Connect the Dots: join 1, 2, 3… to reveal a picture ---------- */
+  function ring(n, r1, r2, cx, cy) { // star / flower outline, starting at the top
+    const p = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? r2 : r1;
+      p.push([Math.round(cx + rr * Math.cos(a)), Math.round(cy + rr * Math.sin(a))]);
+    }
+    return p;
+  }
+  // 30 pictures, each an outline of dots on a 100x100 grid (joined in order, then back to 1).
+  const DOT_PICS = [
+    { name: 'star', emoji: '⭐', color: '#ffd166', pts: ring(5, 42, 18, 50, 54) },
+    { name: 'heart', emoji: '❤️', color: '#ef476f', pts: [[50, 30], [60, 20], [73, 17], [85, 24], [88, 38], [80, 53], [50, 82], [20, 53], [12, 38], [15, 24], [27, 17], [40, 20]] },
+    { name: 'house', emoji: '🏠', color: '#f4a261', pts: [[20, 50], [50, 18], [80, 50], [72, 50], [72, 86], [28, 86], [28, 50]] },
+    { name: 'fish', emoji: '🐟', color: '#4cc9f0', pts: [[12, 50], [28, 36], [48, 30], [66, 36], [76, 46], [90, 32], [88, 50], [90, 68], [76, 54], [66, 64], [48, 70], [28, 64]] },
+    { name: 'sailboat', emoji: '⛵', color: '#48cae4', pts: [[48, 12], [80, 62], [48, 62], [48, 70], [86, 70], [72, 86], [28, 86], [14, 70], [42, 70], [42, 20]] },
+    { name: 'pine tree', emoji: '🌲', color: '#52b788', pts: [[50, 10], [68, 34], [60, 34], [76, 56], [64, 56], [82, 78], [56, 78], [56, 90], [44, 90], [44, 78], [18, 78], [36, 56], [24, 56], [40, 34], [32, 34]] },
+    { name: 'rocket', emoji: '🚀', color: '#adb5bd', pts: [[50, 8], [62, 24], [62, 62], [74, 78], [62, 78], [58, 88], [42, 88], [38, 78], [26, 78], [38, 62], [38, 24]] },
+    { name: 'kite', emoji: '🪁', color: '#f15bb5', pts: [[50, 10], [64, 26], [76, 40], [62, 64], [50, 90], [38, 64], [24, 40], [36, 26]] },
+    { name: 'umbrella', emoji: '☂️', color: '#9b5de5', pts: [[12, 50], [18, 34], [32, 22], [50, 18], [68, 22], [82, 34], [88, 50], [54, 50], [54, 84], [47, 90], [40, 84], [46, 84], [46, 50]] },
+    { name: 'apple', emoji: '🍎', color: '#e63946', pts: [[50, 28], [62, 22], [76, 26], [84, 40], [82, 60], [72, 78], [58, 86], [50, 82], [42, 86], [28, 78], [18, 60], [16, 40], [24, 26], [38, 22]] },
+    { name: 'car', emoji: '🚗', color: '#e63946', pts: [[10, 62], [14, 48], [30, 46], [40, 32], [64, 32], [74, 46], [88, 50], [90, 62], [78, 62], [72, 72], [64, 72], [58, 62], [42, 62], [36, 72], [28, 72], [22, 62]] },
+    { name: 'moon', emoji: '🌙', color: '#ffd166', pts: [[60, 10], [40, 16], [28, 32], [24, 50], [28, 68], [40, 84], [60, 90], [48, 76], [42, 62], [40, 50], [42, 38], [48, 24]] },
+    { name: 'cloud', emoji: '☁️', color: '#bde0fe', pts: [[20, 72], [12, 60], [18, 46], [30, 42], [36, 30], [50, 24], [64, 30], [70, 40], [82, 42], [90, 54], [86, 68], [76, 72]] },
+    { name: 'butterfly', emoji: '🦋', color: '#ff924c', pts: [[50, 30], [62, 18], [80, 14], [88, 26], [80, 44], [70, 50], [84, 62], [80, 80], [64, 82], [50, 64], [36, 82], [20, 80], [16, 62], [30, 50], [20, 44], [12, 26], [20, 14], [38, 18]] },
+    { name: 'bell', emoji: '🔔', color: '#ffbe0b', pts: [[50, 12], [60, 18], [64, 30], [66, 52], [74, 66], [80, 76], [20, 76], [26, 66], [34, 52], [36, 30], [40, 18]] },
+    { name: 'cup', emoji: '☕', color: '#a0522d', pts: [[20, 26], [70, 26], [70, 34], [80, 36], [86, 46], [80, 56], [68, 58], [64, 82], [26, 82]] },
+    { name: 'crown', emoji: '👑', color: '#ffd166', pts: [[16, 78], [16, 30], [32, 52], [50, 22], [68, 52], [84, 30], [84, 78]] },
+    { name: 'flower', emoji: '🌼', color: '#ffbe0b', pts: ring(8, 40, 22, 50, 50) },
+    { name: 'leaf', emoji: '🍃', color: '#80b918', pts: [[48, 94], [48, 80], [32, 70], [22, 54], [24, 38], [34, 22], [50, 6], [66, 22], [76, 38], [78, 54], [68, 70], [52, 80], [52, 94]] },
+    { name: 'mountain', emoji: '⛰️', color: '#8d99ae', pts: [[8, 86], [30, 40], [40, 54], [60, 20], [74, 44], [92, 86]] },
+    { name: 'tent', emoji: '⛺', color: '#fb8500', pts: [[10, 82], [50, 18], [90, 82], [60, 82], [50, 58], [40, 82]] },
+    { name: 'arrow', emoji: '➡️', color: '#4361ee', pts: [[10, 42], [56, 42], [56, 24], [90, 50], [56, 76], [56, 58], [10, 58]] },
+    { name: 'lightning bolt', emoji: '⚡', color: '#ffd60a', pts: [[60, 8], [26, 54], [48, 54], [36, 92], [76, 42], [54, 42]] },
+    { name: 'ice cream', emoji: '🍦', color: '#ffafcc', pts: [[50, 94], [34, 52], [22, 50], [20, 38], [28, 24], [40, 16], [50, 14], [60, 16], [72, 24], [80, 38], [78, 50], [66, 52]] },
+    { name: 'mushroom', emoji: '🍄', color: '#e63946', pts: [[16, 52], [20, 36], [34, 22], [50, 18], [66, 22], [80, 36], [84, 52], [60, 52], [62, 84], [38, 84], [40, 52]] },
+    { name: 'balloon', emoji: '🎈', color: '#ef476f', pts: [[50, 10], [66, 14], [76, 28], [76, 46], [66, 62], [54, 70], [58, 78], [42, 78], [46, 70], [34, 62], [24, 46], [24, 28], [34, 14]] },
+    { name: 'top hat', emoji: '🎩', color: '#343a40', pts: [[14, 74], [30, 70], [30, 24], [70, 24], [70, 70], [86, 74], [86, 82], [14, 82]] },
+    { name: 'candle', emoji: '🕯️', color: '#ffe8a3', pts: [[50, 10], [56, 22], [54, 30], [62, 32], [62, 88], [38, 88], [38, 32], [46, 30], [44, 22]] },
+    { name: 'hourglass', emoji: '⌛', color: '#e9c46a', pts: [[24, 10], [76, 10], [76, 18], [56, 50], [76, 82], [76, 90], [24, 90], [24, 82], [44, 50], [24, 18]] },
+    { name: 'cat', emoji: '🐱', color: '#f4a261', pts: [[18, 30], [20, 10], [38, 24], [62, 24], [80, 10], [82, 30], [86, 52], [78, 72], [62, 84], [38, 84], [22, 72], [14, 52]] }
+  ];
+  function article(w) { return (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w; }
+
+  function runDots() {
+    const lvl = P().currentLevel(), R = rng('dots'), ROUNDS = 3;
+    const max = lvl === 1 ? 10 : lvl === 2 ? 14 : 99, min = lvl === 3 ? 9 : 0;
+    const pics = R.sample(DOT_PICS.filter(function (p) { return p.pts.length <= max && p.pts.length >= min; }), ROUNDS);
+    let round = 0;
+    function ask() {
+      stage.innerHTML = ''; tray.innerHTML = ''; ctrl.innerHTML = '';
+      feed.className = 'feedback'; feed.textContent = '';
+      const pic = pics[round], pts = pic.pts, n = pts.length;
+      title.textContent = '🖍️ Connect the Dots (' + (round + 1) + '/' + ROUNDS + ')';
+      hint.textContent = 'Join the dots in order — 1, 2, 3… What picture will it be?';
+      const banner = document.createElement('div');
+      banner.className = 'sp-next';
+      stage.appendChild(banner);
+      const board = makeBoard('pz-dots');
+      const cx = pts.reduce(function (s, p) { return s + p[0]; }, 0) / n, cy = pts.reduce(function (s, p) { return s + p[1]; }, 0) / n;
+      const poly = pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+      let svg = '<svg class="pz-dotsvg" viewBox="0 0 100 100" aria-label="Connect the dots">' +
+        '<polygon class="dz-fill" points="' + poly + '" fill="' + pic.color + '" opacity="0"/>' +
+        '<polyline class="dz-line" points=""/><circle class="dz-halo" r="4.6" cx="-10" cy="-10"/>';
+      pts.forEach(function (p, i) {
+        const dx = p[0] - cx, dy = p[1] - cy, len = Math.hypot(dx, dy) || 1;
+        const lx = Math.min(96, Math.max(4, p[0] + dx / len * 6.5)), ly = Math.min(96, Math.max(4, p[1] + dy / len * 6.5));
+        svg += '<circle class="dz-dot" data-i="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="2.5"/>' +
+          '<text class="dz-label" x="' + f(lx) + '" y="' + f(ly) + '" text-anchor="middle" dominant-baseline="central">' + (i + 1) + '</text>';
+      });
+      board.innerHTML = svg + '<text class="dz-emoji" x="' + f(cx) + '" y="' + f(cy) + '" text-anchor="middle" dominant-baseline="central" opacity="0">' + pic.emoji + '</text></svg>';
+      sizeVar();
+      const svgEl = board.querySelector('svg'), line = svgEl.querySelector('.dz-line'), halo = svgEl.querySelector('.dz-halo');
+      const dotEls = svgEl.querySelectorAll('.dz-dot');
+      let next = 0, misses = 0, done = false, down = false;
+      const path = [];
+
+      function guide() {
+        if (done) { banner.innerHTML = ''; halo.setAttribute('cx', -10); return; }
+        banner.innerHTML = (next === 0 ? 'Start at 👉 <b>1</b>' : 'Find 👉 <b>' + (next + 1) + '</b>');
+        const show = lvl === 1 || next === 0 || misses >= 1; // Starter always glows; higher levels after a wrong try
+        halo.setAttribute('cx', show ? pts[next][0] : -10);
+        halo.setAttribute('cy', show ? pts[next][1] : -10);
+      }
+      function connect(i) {
+        path.push(pts[i][0] + ',' + pts[i][1]);
+        line.setAttribute('points', path.join(' '));
+        dotEls[i].classList.add('done');
+        next++; misses = 0;
+        if (next < n) { guide(); P().speak(String(i + 1)); return; }
+        done = true;
+        path.push(pts[0][0] + ',' + pts[0][1]); // close the shape back to 1
+        line.setAttribute('points', path.join(' '));
+        guide();
+        svgEl.querySelector('.dz-fill').setAttribute('opacity', '0.6');
+        svgEl.querySelector('.dz-emoji').setAttribute('opacity', '1');
+        board.classList.add('pz-solved');
+        good('🎉 It is ' + article(pic.name) + '! ' + pic.emoji);
+        say('Wow! It is ' + article(pic.name) + '!');
+        P().addStars(1); P().burst();
+        round++;
+        later(round >= ROUNDS ? function () { finishRounds('Dot-to-dot artist!', 'Amazing! You joined all the dots!'); } : ask, 2200);
+      }
+      // Nearest dot to the finger, if close enough (about a fingertip).
+      function hit(e) {
+        const r = svgEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+        let best = -1, bestD = 6.5;
+        pts.forEach(function (p, i) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bestD) { bestD = d; best = i; } });
+        return best;
+      }
+      function handle(e, isTap) {
+        if (done) return;
+        const i = hit(e);
+        if (i === -1) return;
+        if (i === next) { connect(i); return; }
+        if (isTap && !dotEls[i].classList.contains('done')) {
+          misses++; guide();
+          feed.className = 'feedback try';
+          feed.textContent = 'That is ' + (i + 1) + '. Find ' + (next + 1) + '!';
+          say('That is ' + (i + 1) + '. Find ' + (next + 1) + '.');
+        }
+      }
+      svgEl.addEventListener('pointerdown', function (e) { down = true; try { svgEl.setPointerCapture(e.pointerId); } catch (_) {} handle(e, true); });
+      svgEl.addEventListener('pointermove', function (e) { if (down) handle(e, false); });
+      svgEl.addEventListener('pointerup', function () { down = false; });
+      svgEl.addEventListener('pointercancel', function () { down = false; });
+      guide();
+      say('Connect the dots! Start at number 1, then 2, then 3. What picture will it be?');
+    }
+    ask();
+  }
+
   /* ---------- starting a game ---------- */
   const GAMES = {
     jigsaw: function () { runRebuild(true); }, grid: function () { runRebuild(false); },
     spin: runSpin, swap: function () { runSwap(false); }, slide: runSlide, strips: function () { runSwap(true); },
-    missing: runMissing, shadow: runShadow, blocks: runBlocks, copy: runCopy
+    missing: runMissing, shadow: runShadow, blocks: runBlocks, copy: runCopy, dots: runDots
   };
   function reset() {
     timers.forEach(clearTimeout); timers = [];
