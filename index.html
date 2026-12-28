@@ -46,7 +46,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=41" />
+  <link rel="stylesheet" href="css/style.css?v=42" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
 </head>
@@ -149,10 +149,10 @@
         <span class="tile-name">Fun Quiz</span>
         <span class="tile-sub">Animals & fruits</span>
       </button>
-      <button class="tile t-logic" data-game="logic">
+      <button class="tile t-logic" data-codehub="open">
         <span class="tile-emoji">🧠</span>
         <span class="tile-name">Think & Code</span>
-        <span class="tile-sub">Patterns & logic</span>
+        <span class="tile-sub">Rules, patterns & logic</span>
       </button>
       <button class="tile t-pattern" data-game="patterns">
         <span class="tile-emoji">🔁</span>
@@ -349,6 +349,45 @@
     <div id="webStage" class="web-stage"></div>
     <div id="webFeedback" class="feedback"></div>
     <div id="webControls" class="web-controls"></div>
+  </main>
+
+  <!-- THINK & CODE HUB SCREEN -->
+  <main id="codeHub" class="screen">
+    <header class="play-top">
+      <button id="codeHubHome" class="round-btn" title="Back home">🏠</button>
+      <div class="mem-info">🧠 Think & Code</div>
+      <span style="width:54px"></span>
+    </header>
+    <section class="tiles games-tiles">
+      <button class="tile t-factory" data-factory="open">
+        <span class="tile-emoji">🏭</span>
+        <span class="tile-name">Sorting Factory</span>
+        <span class="tile-sub">IF this, ELSE that</span>
+      </button>
+      <button class="tile t-logic" data-game="logic">
+        <span class="tile-emoji">🧠</span>
+        <span class="tile-name">Think Quiz</span>
+        <span class="tile-sub">Patterns & logic</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- SORTING FACTORY (build an IF / ELSE rule, then run it) SCREEN -->
+  <main id="factory" class="screen">
+    <header class="play-top">
+      <button id="faBack" class="round-btn" title="Back to Think & Code">🧠</button>
+      <div class="mem-info" id="faTitle">🏭 Sorting Factory</div>
+      <button id="faSpeak" class="round-btn" title="Hear it again">🔊</button>
+    </header>
+    <div id="faMission" class="fa-mission"></div>
+    <div id="faBelt" class="fa-belt"></div>
+    <div id="faAsk" class="fa-ask"></div>
+    <div id="faBoxes" class="fa-boxes"></div>
+    <div id="faRule" class="fa-rule"></div>
+    <div id="faNext" class="sp-next" aria-live="polite"></div>
+    <div id="faTray" class="fa-tray"></div>
+    <div id="faFeedback" class="feedback"></div>
+    <div id="faControls" class="sh-controls"></div>
   </main>
 
   <!-- WEB CROSSING (8x8 board, cut spider webs to reach the top) SCREEN -->
@@ -583,9 +622,10 @@
   <script src="js/content.js?v=9"></script>
   <script src="js/stories.js?v=23"></script>
   <script src="js/generators.js?v=32"></script>
-  <script src="js/app.js?v=36"></script>
+  <script src="js/app.js?v=37"></script>
   <script src="js/puzzles.js?v=4"></script>
   <script src="js/spell.js?v=3"></script>
   <script src="js/webcross.js?v=1"></script>
+  <script src="js/factory.js?v=1"></script>
 </body>
 </html>
