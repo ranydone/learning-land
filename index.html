@@ -46,7 +46,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=42" />
+  <link rel="stylesheet" href="css/style.css?v=43" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
 </head>
@@ -361,8 +361,8 @@
     <section class="tiles games-tiles">
       <button class="tile t-factory" data-factory="open">
         <span class="tile-emoji">🏭</span>
-        <span class="tile-name">Sorting Factory</span>
-        <span class="tile-sub">IF this, ELSE that</span>
+        <span class="tile-name">Fruit Factory</span>
+        <span class="tile-sub">Apple right, orange left</span>
       </button>
       <button class="tile t-logic" data-game="logic">
         <span class="tile-emoji">🧠</span>
@@ -372,20 +372,27 @@
     </section>
   </main>
 
-  <!-- SORTING FACTORY (build an IF / ELSE rule, then run it) SCREEN -->
+  <!-- FRUIT FACTORY (apple = tap right, orange = tap left) SCREEN -->
   <main id="factory" class="screen">
     <header class="play-top">
       <button id="faBack" class="round-btn" title="Back to Think & Code">🧠</button>
-      <div class="mem-info" id="faTitle">🏭 Sorting Factory</div>
+      <div class="mem-info" id="faTitle">🏭 Fruit Factory</div>
       <button id="faSpeak" class="round-btn" title="Hear it again">🔊</button>
     </header>
-    <div id="faMission" class="fa-mission"></div>
-    <div id="faBelt" class="fa-belt"></div>
-    <div id="faAsk" class="fa-ask"></div>
-    <div id="faBoxes" class="fa-boxes"></div>
-    <div id="faRule" class="fa-rule"></div>
+    <div class="fa-rules">
+      <div class="fa-rule">IF 🍊 <b>⬅️ LEFT</b></div>
+      <div class="fa-rule">IF 🍎 <b>RIGHT ➡️</b></div>
+    </div>
     <div id="faNext" class="sp-next" aria-live="polite"></div>
-    <div id="faTray" class="fa-tray"></div>
+    <div id="faBelt" class="fa-stage"><div class="fa-belt" aria-hidden="true"></div></div>
+    <div class="fa-sides">
+      <button type="button" id="faLeft" class="fa-side" aria-label="Left, oranges">
+        <span class="fa-hold" id="faLeftHold"></span><span class="fa-tag">⬅️ 🍊 LEFT</span>
+      </button>
+      <button type="button" id="faRight" class="fa-side" aria-label="Right, apples">
+        <span class="fa-hold" id="faRightHold"></span><span class="fa-tag">RIGHT 🍎 ➡️</span>
+      </button>
+    </div>
     <div id="faFeedback" class="feedback"></div>
     <div id="faControls" class="sh-controls"></div>
   </main>
@@ -626,6 +633,6 @@
   <script src="js/puzzles.js?v=4"></script>
   <script src="js/spell.js?v=3"></script>
   <script src="js/webcross.js?v=1"></script>
-  <script src="js/factory.js?v=1"></script>
+  <script src="js/factory.js?v=2"></script>
 </body>
 </html>

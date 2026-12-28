@@ -20,7 +20,7 @@ tablet or computer.
 | 🔤 **Alphabets** | Letter recognition & phonics | "Apple starts with…?", "Find the letter B", "What comes after C?" |
 | 🍎 **Fun Quiz** | World knowledge & reasoning | Animal sounds, "Which is a fruit?", odd-one-out, colors, real-life situations |
 | 🧠 **Think & Code** | Logic / early coding | Continue the pattern, odd one out, biggest/smallest, "what happens first?", more/fewer |
-| 🏭 **Sorting Factory** (inside Think & Code) | Coding: IF / ELSE, AND, ELSE IF, debugging | Build a picture rule ("IF 🔴 → 🐰, ELSE → 🐻"), press Go and watch it check every toy. A wrong rule really runs, so the child sees the mistake and fixes it. The next card is always named and spoken. Ends with a free round to invent their own rule. Code lives in `js/factory.js` |
+| 🏭 **Fruit Factory** (inside Think & Code) | First IF rule, left and right, attention | One fruit at a time rides down a belt and waits: IF 🍎 tap right, IF 🍊 tap left, and it falls into that basket. The rule stays on screen and each fruit is named and spoken. Code lives in `js/factory.js` |
 | 📖 **Story Time** | Listening, values, imagination | Read-aloud picture stories (Thirsty Crow, Tortoise & Hare, Lion & Mouse…) each ending in a gentle moral. A new story each day, plus a "New Story" button |
 | 🧩 **Memory Match** | Matching, focus, vocabulary | All cards stay face-up — tap two of the same picture to pair them; each picture's name is read aloud, so she learns words while she plays |
 | 🕷️ **Web Hero** (Games hub) | Number sense, counting, adding | Webby the spider hero swings between buildings — tap the building with the right number ("Swing to number 7!", "How many bugs?", "What comes after 4?", "3 + 2 = ?"). 6 swings, then Webby saves the kitty |
